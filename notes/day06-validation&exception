@@ -1,0 +1,42 @@
+Annotation	              තේරුම	                                       පාවිච්චි වෙන්නේ
+@NotNull	               null වෙන්න බෑ	                                ඕනම type
+@NotBlank	                null, හිස්, හෝ spaces විතරක් වෙන්න බෑ	        String
+@NotEmpty	               null හෝ හිස් වෙන්න බෑ	                        String, List
+@Size(min, max)         	දිග සීමාව                                        String, List
+@Min / @Max	                අවම/උපරිම අගය                              	අංක
+@Email	                    email format එකක් වෙන්න ඕනේ	                String
+@Pattern(regexp)        	Regex එකකට ගැලපෙන්න ඕනේ	                    String
+
+
+Controller එකේ @Valid දාන්න
+
+Annotations දැම්මට විතරක් Spring එක ඒවා check කරන්නේ නෑ. @RequestBody එක ළඟ @Valid දාන්න ඕනේ.
+ ඔයාගේ Day_5 controller එකේ (StudentV2Controller) create method එක:
+
+ RestControllerAdvice කියන්නේ හැම controller එකකම වෙන exceptions එක තැනකින් අල්ලන class එකක්. ඒ ඒ controller එකේ try-catch ලියන්න ඕනේ නෑ.
+
+
+ හැම exception එකකටම handler එකක් ඕනද? නෑ. Spring එක වඩාත්ම නිශ්චිත (specific) handler එක තෝරනවා. අනිත් ඒවා Exception.class handler එකට වැටෙනවා.
+
+ ⚠️ අන්තිම handler එකේ (500) ex.getMessage() client ට යවන්නේ නෑ. Stack traces, SQL messages වගේ internal තොරතුරු පිටතට යාම security අවදානමක්.
+  (Day 29 දී Logging වලින් ඒක log file එකට ලියන හැටි ඉගෙන ගන්නවා.)
+
+
+  ⚠️ දැනගන්න ඕන දේවල්
+  @Valid අමතක කරන්න එපා. Annotations තිබුණත් @Valid නැත්නම් validation වැඩ කරන්නේ නෑ. (මේක ගොඩක් අයට වෙන වරදක්.)
+  Validation DTO එකේ, Entity/Model එකේ නෙවෙයි. Client එවන data පරීක්ෂා කරන්නේ Request DTO එකෙන්.
+  Validation = හැඩය (format) පරීක්ෂාව, Business rule = තර්කය. "NIC එකේ format එක හරිද" කියන්නේ validation. "මේ NIC එකෙන් කලින් register වෙලාද" කියන්නේ business rule (Service එකේ).
+  @Min int field එකකට පාවිච්චි කරද්දී, client age එක එව්වේ නැත්නම් default 0 වෙලා @Min(16) fail වෙනවා, ඒක හරි. ඒත් Integer (wrapper) කළොත් null වෙන නිසා @NotNull ඕන වෙනවා.
+  Exception handlers වල HTTP status code එක නිවැරදිව යවන්න: client වැරැද්ද = 4xx, server වැරැද්ද = 5xx.
+  RuntimeException extend කරන custom exceptions unchecked, throws ලියන්න ඕනේ නෑ. Spring ඒවා හොඳට හසුරුවනවා.
+
+  ⭐ වැදගත් Points (Interview)
+  @Valid request body එක validate කරන්න. Fail වුණාම MethodArgumentNotValidException එනවා.
+  @NotNull vs @NotEmpty vs @NotBlank: null / null+හිස් / null+හිස්+spaces.
+  @RestControllerAdvice + @ExceptionHandler = global exception handling.
+  Checked vs Unchecked exceptions: Spring වල custom exceptions සාමාන්‍යයෙන් RuntimeException (unchecked).
+  ඇයි global handler එකක් පාවිච්චි කරන්නේ? Code duplicate නොවෙනවා, හැම error එකකම එකම format එක, internal තොරතුරු සඟවන්න පුළුවන්.
+  Interview ප්‍රශ්න: "400 සහ 404 වෙනස?", "Validation සහ Business logic වෙනස?", "Controller එකේ try-catch ලියන්නේ නැත්තේ ඇයි?"
+
+  Error	හේතුව	විසඳුම
+  Could not resolve placeholder 'x'	@Value("${x}") ට application.properties එකේ x නෑ	src/main/resources එකේ file එකේ key එක add කරන්න

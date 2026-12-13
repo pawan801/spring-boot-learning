@@ -182,10 +182,17 @@ public class StudentService {
 //    }
 
     public void deleteStudent(Long id) {
-        boolean deleted = studentRepository.deleteById(id);
-        if (!deleted) {
+//        boolean deleted = studentRepository.deleteById(id);
+//        if (!deleted) {
+//            throw new ResourceNotFoundException("Student not found with id: " + id);
+//        }
+
+        if(!studentRepository.existsById(id)){
             throw new ResourceNotFoundException("Student not found with id: " + id);
         }
+
+        studentRepository.deleteById(id);
+
     }
 
 

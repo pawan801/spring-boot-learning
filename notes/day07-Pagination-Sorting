@@ -1,0 +1,56 @@
+Day 7: Swagger (API Documentation), Pagination, Sorting සහ API Versioning 📚
+
+Day 6 එකේ test cases වැඩ කළාද? Validation fail වුණාම ලස්සන 400 response එක ආවා නම් අපි ඉස්සරහට යමු. 💪
+
+1. අද විසඳන ප්‍රශ්න
+API එක පාවිච්චි කරන්නේ කොහොමද කියලා වෙන කෙනෙකුට (Frontend developer ට) කියන්නේ කොහොමද? හැම endpoint එකම, JSON format එකම අතින් ලියන්න බෑ. විසඳුම: Swagger / OpenAPI.
+Students 10,000ක් ඉන්නකොට GET /students එකෙන් ඔක්කොම එකපාර යවන්න බෑ. විසඳුම: Pagination (පිටු වලට බෙදනවා) සහ Sorting.
+API එක වෙනස් කරද්දී පරණ clients ට කැඩෙන්නේ නැති වෙන්නේ කොහොමද? විසඳුම: API Versioning.
+2. Swagger / OpenAPI
+
+OpenAPI කියන්නේ API එකක් විස්තර කරන standard format එකක්. Swagger UI කියන්නේ ඒක browser එකේ ලස්සනට පෙන්නලා,
+එතනින්ම API එක test කරන්නත් දෙන web page එකක්. Spring Boot වල මේක කරන්න springdoc-openapi library එක පාවිච්චි කරනවා.
+ ඒක ඔයාගේ controllers ස්වයංක්‍රීයව කියවලා documentation හදනවා.
+
+ 3. Pagination සහ Sorting
+
+ Pagination = data ටික පිටු (pages) වලට බෙදලා, client ඉල්ලන පිටුව විතරක් යවනවා. පොතක පිටු වගේ.
+
+ GET /api/v2/students?page=0&size=5&sortBy=name&direction=asc
+                        │       │       │            └─ asc / desc
+                        │       │       └─ කුමන field එකෙන් sort කරන්නද
+                        │       └─ එක පිටුවක තියෙන records ගණන
+                        └─ පිටු අංකය (0 ඉදන් පටන් ගන්නවා)
+
+ පිටු අංක 0 ඉදන්! page=0 කියන්නේ පළමු පිටුව. Spring Data වලත් මේ සම්මුතියමයි.
+
+ Database එකක් නැති නිසා අදට අතින් කරමු. Day 13+ දී Spring Data JPA එකෙන් මේක පේළි 2කින් කරන්න පුළුවන් (Pageable).
+  දැන් අතින් කරලා මේක ඇතුලෙන් වෙන්නේ කොහොමද කියලා තේරුම් ගන්න එක වටිනවා.
+
+
+  4. API Versioning
+
+  API එක පාවිච්චි කරන clients ගොඩක් (mobile apps, websites) ඉන්නවා කියලා හිතන්න. හෙට StudentResponseDto එකේ field එකක් නම වෙනස් කළොත් පරණ mobile app වලට කැඩෙනවා. ඒ නිසා ලොකු වෙනස්කම් වලදී අලුත් version එකක් හදලා, පරණ version එකත් ටික කාලයක් තියාගන්නවා.
+
+  ක්‍රමය	                               උදාහරණය
+  URL versioning ⭐	             /api/v1/students, /api/v2/students          	සරලයි, වැඩියෙන්ම පාවිච්චි වෙන්නේ
+  Header versioning	             X-API-Version: 2	                            URL එක පිරිසිදුයි, test කරන්න අමාරුයි
+  Query param	                 /api/students?version=2	                    කලාතුරකින්
+
+  ඔයා දැනටමත් URL versioning පාවිච්චි කරනවා! Day 4 එකේ /api/students (v1 වගේ) සහ Day 5 එකේ /api/v2/students. එය අහම්බෙන් වුණත් හරි ක්‍රමයමයි. 🎯 Spring Framework 7 එකේ API versioning සඳහා native support එකක් අලුතෙන් එකතු වෙලා තියෙනවා, ඒත් company projects වල තවමත් URL versioning ගොඩක් දකින්න ලැබෙනවා. එක නිසා අපි ඒක ගැන ගැඹුරට ගියේ නෑ.
+
+
+  ⚠️ දැනගන්න ඕන දේවල්
+  1. Swagger production server එකේ සාමාන්‍යයෙන් disable කරනවා (ආරක්ෂාවට). application-prod.properties එකකින් springdoc.swagger-ui.enabled=false කරනවා. (Profiles Day 30 විතර.)
+  2. Swagger එකෙන් documentation හදනවා, validation නෙවෙයි. @Schema annotations වලින් validation වෙන්නේ නෑ, ඒවා documentation සඳහා විතරයි.
+  3. Pagination එක නැති GET all endpoint එකක් real projects වල අන්තරායකරයි. Data වැඩි වුණාම server එක slow වෙනවා, memory ඉවර වෙනවා.
+  4. page අංකය 0 ඉදන්, Frontend developers ට මේක පටලවෙනවා. Documentation එකේ සඳහන් කරන්න.
+  5. Memory එකේ sort/paginate කරන එක (අද කළ ක්‍රමය) database එකකට කළාට වඩා වේගවත් නෑ. Database එකට යද්දී ඒක database එකටම කරවනවා (ORDER BY, LIMIT).
+
+  ⭐ වැදගත් Points (Interview)
+  * Swagger/OpenAPI: API documentation ස්වයංක්‍රීයව හදනවා, API එක browser එකෙන් test කරන්න පුළුවන්. Spring Boot වල springdoc-openapi පාවිච්චි වෙනවා.
+  * Pagination: ලොකු data sets එකපාර යවන්නේ නැතුව පිටු වලට බෙදනවා. Performance එකට අනිවාර්යයි.
+  * page, size, sort තුන Spring Data වල ප්‍රමිත parameters.
+  * API versioning ඇයි? පරණ clients කැඩෙන්නේ නැති වෙන්න.
+  * Generic class (PageResponse<T>): එකම class එක ඕනම type එකකට පාවිච්චි කරන්න.
+  * Interview ප්‍රශ්න: "API එක document කරන්නේ කොහොමද?", "ලොකු data set එකක් API එකකින් යවන්නේ කොහොමද?", "API versioning ක්‍රම මොනවද?"
